@@ -51,7 +51,8 @@ fi
 
 echo "== 7. systemd 서비스 등록과 시작"
 sudo cp deploy/pair-short-paper@.service deploy/okx-funding-archive.service deploy/okx-funding-archive.timer \
-        deploy/pair-short-dashboard.service /etc/systemd/system/
+        deploy/pair-short-dashboard.service deploy/pair-short-telegram.service deploy/pair-short-telegram.timer \
+        /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now okx-funding-archive.timer
 for p in $PAIRS; do
@@ -70,6 +71,13 @@ if ! sudo test -f "$ENV_FILE"; then
 fi
 sudo systemctl enable pair-short-dashboard
 sudo systemctl restart pair-short-dashboard
+
+echo "== 9. 텔레그램 알림 (1시간마다)"
+if sudo test -f /etc/pair-short-telegram.env; then
+    sudo systemctl enable --now pair-short-telegram.timer
+else
+    echo "/etc/pair-short-telegram.env 가 없어 켜지 않음 (필요한 값은 live/telegram_report.py 맨 위 설명 참고)"
+fi
 
 echo "== 완료"
 systemctl --no-pager list-timers okx-funding-archive.timer

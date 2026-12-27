@@ -1,0 +1,13 @@
+# 매시 1분에 보낸다 (정각에 끝난 5분봉이 기록된 뒤).
+#
+#   systemctl list-timers pair-short-telegram.timer   # 다음 실행 시각
+
+[Unit]
+Description=Hourly pair short report to Telegram
+
+[Timer]
+OnCalendar=*-*-* *:01:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
