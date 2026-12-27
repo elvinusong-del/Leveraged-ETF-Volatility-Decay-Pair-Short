@@ -2,7 +2,7 @@
 # 오라클 서버(Ubuntu 24.04, 사용자 ubuntu)에 페어 숏 페이퍼 트레이딩을 설치하고 시작한다.
 #
 # 처음 설치 (서버에서):
-#   git clone https://github.com/elvinusong-del/personal-project.git ~/personal-project
+#   git clone https://github.com/elvinusong-del/Leveraged-ETF-Volatility-Decay-Pair-Short.git ~/personal-project
 #   bash ~/personal-project/deploy/setup_server.sh
 #
 # 코드를 업데이트한 뒤 다시 실행해도 된다 (git pull -> 설치 -> 대시보드 재시작).
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-REPO_URL="https://github.com/elvinusong-del/personal-project.git"
+REPO_URL="https://github.com/elvinusong-del/Leveraged-ETF-Volatility-Decay-Pair-Short.git"
 APP_DIR="$HOME/personal-project"
 PAIRS="SOXL TQQQ SKUU"
 
